@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Код и Дизайн{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="logo">Код и Дизайн</a>
+        <nav class="nav">
+            <a href="{{ url_for('services') }}">Услуги</a>
+            <a href="{{ url_for('portfolio') }}">Портфолио</a>
+            <a href="{{ url_for('about') }}">О студии</a>
+            <a href="{{ url_for('reviews') }}">Отзывы</a>
+            <a href="{{ url_for('contacts') }}">Контакты</a>
+        </nav>
+        <a href="{{ url_for('order') }}" class="btn btn-small">Записаться</a>
+    </div>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash">
+                {% for m in messages %}
+                    <p>{{ m }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>Студия «Код и Дизайн» · info@kodidizayn.ru · +7 (900) 000-00-00</p>
+        <p>© 2026. Учебный проект.</p>
+    </div>
+</footer>
+</body>
+</html>

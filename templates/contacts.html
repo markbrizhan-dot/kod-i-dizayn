@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Контакты — Код и Дизайн{% endblock %}
+{% block content %}
+<h1>Контакты</h1>
+<p>Телефон: +7 (900) 000-00-00</p>
+<p>Почта: info@kodidizayn.ru</p>
+<p>Адрес: г. Москва, ул. Примерная, д. 1</p>
+<p>Соцсети: VK, Telegram</p>
+
+<h2>Форма обратной связи</h2>
+<form method="post" class="form">
+    <label>Имя<input type="text" name="name" required></label>
+    <label>Почта<input type="email" name="email" required></label>
+    <label>Сообщение<textarea name="message" rows="4" required></textarea></label>
+    <button type="submit" class="btn">Отправить</button>
+</form>
+{% endblock %}

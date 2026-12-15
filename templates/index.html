@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Главная — Код и Дизайн{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Разрабатываем сайты для малого и среднего бизнеса</h1>
+    <p>Лендинги, корпоративные сайты, интернет-магазины под ключ.</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('order') }}" class="btn">Рассчитать стоимость</a>
+        <a href="{{ url_for('portfolio') }}" class="btn btn-outline">Смотреть портфолио</a>
+    </div>
+</section>
+
+<section class="advantages">
+    <h2>Почему мы</h2>
+    <div class="cards">
+        <div class="card"><h3>Сроки</h3><p>Работаем по договору и не срываем дедлайны.</p></div>
+        <div class="card"><h3>Прозрачные цены</h3><p>Стоимость фиксируется до начала работ.</p></div>
+        <div class="card"><h3>Поддержка</h3><p>Помогаем после запуска сайта.</p></div>
+        <div class="card"><h3>Договор</h3><p>Работаем официально, с закрывающими документами.</p></div>
+    </div>
+</section>
+
+<section class="services-preview">
+    <h2>Услуги</h2>
+    <div class="cards">
+        <div class="card"><h3>Лендинги</h3><p>Одностраничные сайты для продаж.</p></div>
+        <div class="card"><h3>Корпоративные сайты</h3><p>Сайты компаний с каталогом и новостями.</p></div>
+        <div class="card"><h3>Интернет-магазины</h3><p>Магазины с корзиной и оплатой.</p></div>
+    </div>
+    <p><a href="{{ url_for('services') }}">Все услуги →</a></p>
+</section>
+
+<section class="reviews-preview">
+    <h2>Отзывы</h2>
+    <div class="cards">
+        <div class="card"><p>«Сделали лендинг за неделю, всё чётко».</p><p><b>Иван, кофейня</b></p></div>
+        <div class="card"><p>«Понравился подход, всё по договору».</p><p><b>Мария, маркетолог</b></p></div>
+    </div>
+</section>
+{% endblock %}

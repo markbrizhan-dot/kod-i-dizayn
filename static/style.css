@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.header {
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    color: #222;
+}
+
+.nav a {
+    margin: 0 8px;
+    text-decoration: none;
+    color: #222;
+}
+
+.nav a:hover { text-decoration: underline; }
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #2d6cdf;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover { background: #1e57bd; }
+
+.btn-small { padding: 6px 12px; font-size: 14px; }
+
+.btn-outline {
+    background: #fff;
+    color: #2d6cdf;
+    border: 1px solid #2d6cdf;
+}
+
+.hero {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.hero h1 { font-size: 28px; }
+
+.hero-buttons { margin-top: 16px; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.steps { padding-left: 20px; }
+
+.form {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.form label { display: flex; flex-direction: column; gap: 4px; }
+
+.form input[type="text"],
+.form input[type="email"],
+.form select,
+.form textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.form .checkbox { flex-direction: row; align-items: center; gap: 8px; }
+
+.flash {
+    background: #eef5ff;
+    border: 1px solid #b6d0f5;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 16px 0;
+}
+
+.footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    background: #f5f5f5;
+    border-top: 1px solid #ddd;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav a { margin: 0; }
+    .hero h1 { font-size: 22px; }
+}

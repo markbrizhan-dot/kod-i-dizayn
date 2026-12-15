@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Записаться — Код и Дизайн{% endblock %}
+{% block content %}
+<h1>Записаться на консультацию</h1>
+
+<form method="post" class="form">
+    <label>Имя<input type="text" name="name" required></label>
+    <label>Телефон или email<input type="text" name="contact" required></label>
+    <label>Тип проекта
+        <select name="project_type">
+            <option>Лендинг</option>
+            <option>Корпоративный сайт</option>
+            <option>Интернет-магазин</option>
+            <option>Другое</option>
+        </select>
+    </label>
+    <label>Комментарий<textarea name="comment" rows="3"></textarea></label>
+    <label class="checkbox"><input type="checkbox" name="agree"> Согласен на обработку персональных данных</label>
+    <button type="submit" class="btn">Отправить заявку</button>
+</form>
+{% endblock %}
