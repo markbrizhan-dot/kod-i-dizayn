@@ -20,7 +20,7 @@
     </div>
 </section>
 
-<section class="services-preview">
+<section>
     <h2>Услуги</h2>
     <div class="cards">
         <div class="card"><h3>Лендинги</h3><p>Одностраничные сайты для продаж.</p></div>
@@ -30,11 +30,22 @@
     <p><a href="{{ url_for('services') }}">Все услуги →</a></p>
 </section>
 
-<section class="reviews-preview">
+<section>
     <h2>Отзывы</h2>
     <div class="cards">
         <div class="card"><p>«Сделали лендинг за неделю, всё чётко».</p><p><b>Иван, кофейня</b></p></div>
         <div class="card"><p>«Понравился подход, всё по договору».</p><p><b>Мария, маркетолог</b></p></div>
     </div>
+</section>
+
+<section class="form-block">
+    <h2>Остались вопросы?</h2>
+    <form method="post" action="{{ url_for('order') }}" class="form-inline">
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="text" name="contact" placeholder="Телефон" required>
+        <input type="hidden" name="project_type" value="Главная">
+        <input type="hidden" name="agree" value="on">
+        <button type="submit" class="btn">Отправить заявку</button>
+    </form>
 </section>
 {% endblock %}

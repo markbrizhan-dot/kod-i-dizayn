@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Портфолио — Код и Дизайн{% endblock %}
 {% block content %}
+<p class="breadcrumbs">Главная → Портфолио</p>
 <h1>Портфолио</h1>
 
 <div class="cards">
@@ -23,4 +24,9 @@
         <p>Результат: запуск за 5 недель.</p>
     </div>
 </div>
+
+<section class="form-block">
+    <h2>Хотите так же?</h2>
+    <a href="{{ url_for('order') }}" class="btn">Оставить заявку</a>
+</section>
 {% endblock %}
