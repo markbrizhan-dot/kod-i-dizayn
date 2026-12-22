@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Услуги — Код и Дизайн{% endblock %}
 {% block content %}
-<p class="breadcrumbs">Главная → Услуги</p>
+<p class="breadcrumbs"><a href="/">Главная</a> → Услуги</p>
 <h1>Услуги</h1>
 <p>Выберите направление — расскажем, что входит и сколько стоит.</p>
 
@@ -35,14 +35,10 @@
     <li>Запускаем и поддерживаем</li>
 </ol>
 
+<!-- вместо мини-формы внизу, как договорились для главной: заявки принимаем на странице контактов -->
 <section class="form-block">
     <h2>Нужна консультация?</h2>
-    <form method="post" action="{{ url_for('order') }}" class="form-inline">
-        <input type="text" name="name" placeholder="Имя" required>
-        <input type="text" name="contact" placeholder="Телефон" required>
-        <input type="hidden" name="project_type" value="Услуги">
-        <input type="hidden" name="agree" value="on">
-        <button type="submit" class="btn">Отправить заявку</button>
-    </form>
+    <p>Расскажите о своей задаче — подскажем, какой сайт подойдёт, сколько это стоит и сколько займёт.</p>
+    <a href="/contacts" class="btn">Перейти в контакты</a>
 </section>
 {% endblock %}

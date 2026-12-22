@@ -1,19 +1,14 @@
-# app.py
-# Сайт студии "Код и Дизайн"
-# Учебная практика, ПМ.08
-
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 import os
 
 app = Flask(__name__)
-app.secret_key = "kod_i_dizayn_secret_key"
+app.secret_key = "kod_i_dizayn_key"
 
 DB_NAME = "site.db"
 
 
 def init_db():
-    # создаём базу, если её ещё нет
     if not os.path.exists(DB_NAME):
         conn = sqlite3.connect(DB_NAME)
         cur = conn.cursor()
@@ -78,8 +73,6 @@ def contacts():
             flash("Заполните все поля формы.")
             return redirect(url_for("contacts"))
 
-        # тут можно было бы отправить письмо, но для учебного проекта
-        # просто сохраняем в базу как заявку
         save_order(name, email, "Обратная связь", message)
         flash("Сообщение отправлено. Мы свяжемся с вами.")
         return redirect(url_for("contacts"))
@@ -96,7 +89,6 @@ def order():
         comment = request.form.get("comment", "").strip()
         agree = request.form.get("agree")
 
-        # простая валидация
         if not name:
             flash("Введите имя.")
             return redirect(url_for("order"))

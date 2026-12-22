@@ -1,23 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Портфолио — Код и Дизайн{% endblock %}
 {% block content %}
-<p class="breadcrumbs">Главная → Портфолио</p>
+<p class="breadcrumbs"><a href="/">Главная</a> → Портфолио</p>
 <h1>Портфолио</h1>
+<p>Примеры наших работ — от лендингов до интернет-магазинов.</p>
 
 <div class="cards">
     <div class="card">
+        <img class="photo" src="/static/images/case-coffee.jpg" width="800" height="600" alt="Лендинг для кофейни" loading="lazy">
         <h3>Лендинг для кофейни</h3>
         <p>Задача: принимать онлайн-заказы.</p>
         <p>Решение: лендинг с формой заказа.</p>
         <p>Результат: +30% заказов за месяц.</p>
     </div>
     <div class="card">
+        <img class="photo" src="/static/images/case-zavod.jpg" width="800" height="600" alt="Корпоративный сайт завода" loading="lazy">
         <h3>Корпоративный сайт завода</h3>
         <p>Задача: обновить старый сайт.</p>
         <p>Решение: новый сайт с каталогом продукции.</p>
         <p>Результат: удобная навигация и адаптивность.</p>
     </div>
     <div class="card">
+        <img class="photo" src="/static/images/case-mebel.jpg" width="800" height="600" alt="Интернет-магазин мебели" loading="lazy">
         <h3>Интернет-магазин мебели</h3>
         <p>Задача: продавать мебель онлайн.</p>
         <p>Решение: магазин с корзиной и оплатой.</p>
@@ -25,8 +29,35 @@
     </div>
 </div>
 
+<!-- Дополнительные кейсы, по умолчанию скрыты, открываются кнопкой ниже -->
+<div id="hidden-cases" class="cards hidden">
+    <div class="card">
+        <img class="photo" src="/static/images/case-avtoservis.jpg" width="800" height="600" alt="Лендинг для автосервиса" loading="lazy">
+        <h3>Лендинг для автосервиса</h3>
+        <p>Задача: записывать клиентов на ремонт онлайн.</p>
+        <p>Решение: страница с ценами и формой записи.</p>
+        <p>Результат: +40% заявок за два месяца.</p>
+    </div>
+    <div class="card">
+        <img class="photo" src="/static/images/case-salon.jpg" width="800" height="600" alt="Сайт для салона красоты" loading="lazy">
+        <h3>Сайт для салона красоты</h3>
+        <p>Задача: показать услуги и мастеров.</p>
+        <p>Решение: сайт с прайсом и примерами работ.</p>
+        <p>Результат: клиенты записываются через сайт.</p>
+    </div>
+    <div class="card">
+        <img class="photo" src="/static/images/case-dostavka.jpg" width="800" height="600" alt="Лендинг для доставки еды" loading="lazy">
+        <h3>Лендинг для доставки еды</h3>
+        <p>Задача: принимать заказы из своего района.</p>
+        <p>Решение: одна страница с меню и формой заказа.</p>
+        <p>Результат: окупился за первый месяц.</p>
+    </div>
+</div>
+
+<button id="toggle-cases" class="btn btn-outline" type="button" aria-expanded="false">Показать больше кейсов</button>
+
 <section class="form-block">
     <h2>Хотите так же?</h2>
-    <a href="{{ url_for('order') }}" class="btn">Оставить заявку</a>
+    <a href="/order" class="btn">Оставить заявку</a>
 </section>
 {% endblock %}

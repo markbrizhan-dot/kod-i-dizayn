@@ -2,21 +2,37 @@
 {% block title %}Главная — Код и Дизайн{% endblock %}
 {% block content %}
 <section class="hero">
-    <h1>Разрабатываем сайты для малого и среднего бизнеса</h1>
-    <p>Лендинги, корпоративные сайты, интернет-магазины под ключ.</p>
+    <img class="banner" src="/static/images/banner.jpg" width="1200" height="400" alt="Разрабатываем сайты для малого и среднего бизнеса">
+    <img class="animation" src="/static/images/animation.gif" width="600" height="400" alt="Пример работы с сайтом" loading="lazy">
     <div class="hero-buttons">
-        <a href="{{ url_for('order') }}" class="btn">Рассчитать стоимость</a>
-        <a href="{{ url_for('portfolio') }}" class="btn btn-outline">Смотреть портфолио</a>
+        <a href="/order" class="btn">Рассчитать стоимость</a>
+        <a href="/portfolio" class="btn btn-outline">Смотреть портфолио</a>
     </div>
 </section>
 
 <section class="advantages">
     <h2>Почему мы</h2>
     <div class="cards">
-        <div class="card"><h3>Сроки</h3><p>Работаем по договору и не срываем дедлайны.</p></div>
-        <div class="card"><h3>Прозрачные цены</h3><p>Стоимость фиксируется до начала работ.</p></div>
-        <div class="card"><h3>Поддержка</h3><p>Помогаем после запуска сайта.</p></div>
-        <div class="card"><h3>Договор</h3><p>Работаем официально, с закрывающими документами.</p></div>
+        <div class="card">
+            <img src="/static/images/icon-sroki.png" width="24" height="24" alt="Сроки" loading="lazy">
+            <h3>Сроки</h3>
+            <p>Работаем по договору и не срываем дедлайны.</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/icon-ceny.png" width="24" height="24" alt="Прозрачные цены" loading="lazy">
+            <h3>Прозрачные цены</h3>
+            <p>Стоимость фиксируется до начала работ.</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/icon-podderzhka.png" width="24" height="24" alt="Поддержка" loading="lazy">
+            <h3>Поддержка</h3>
+            <p>Помогаем после запуска сайта.</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/icon-dogovor.png" width="24" height="24" alt="Договор" loading="lazy">
+            <h3>Договор</h3>
+            <p>Работаем официально, с закрывающими документами.</p>
+        </div>
     </div>
 </section>
 
@@ -27,7 +43,26 @@
         <div class="card"><h3>Корпоративные сайты</h3><p>Сайты компаний с каталогом и новостями.</p></div>
         <div class="card"><h3>Интернет-магазины</h3><p>Магазины с корзиной и оплатой.</p></div>
     </div>
-    <p><a href="{{ url_for('services') }}">Все услуги →</a></p>
+    <p><a href="/services">Все услуги →</a></p>
+</section>
+
+<section>
+    <h2>Портфолио</h2>
+    <div class="cards">
+        <div class="card">
+            <img class="photo" src="/static/images/case-coffee.jpg" width="800" height="600" alt="Лендинг для кофейни" loading="lazy">
+            <h3>Лендинг для кофейни</h3>
+        </div>
+        <div class="card">
+            <img class="photo" src="/static/images/case-zavod.jpg" width="800" height="600" alt="Корпоративный сайт завода" loading="lazy">
+            <h3>Корпоративный сайт завода</h3>
+        </div>
+        <div class="card">
+            <img class="photo" src="/static/images/case-mebel.jpg" width="800" height="600" alt="Интернет-магазин мебели" loading="lazy">
+            <h3>Интернет-магазин мебели</h3>
+        </div>
+    </div>
+    <p><a href="/portfolio">Смотреть все проекты →</a></p>
 </section>
 
 <section>
@@ -36,16 +71,13 @@
         <div class="card"><p>«Сделали лендинг за неделю, всё чётко».</p><p><b>Иван, кофейня</b></p></div>
         <div class="card"><p>«Понравился подход, всё по договору».</p><p><b>Мария, маркетолог</b></p></div>
     </div>
+    <p><a href="/reviews">Читать все отзывы →</a></p>
 </section>
 
+<!-- внизу не форма, а ссылка в контакты: заявки принимаем на странице контактов -->
 <section class="form-block">
-    <h2>Остались вопросы?</h2>
-    <form method="post" action="{{ url_for('order') }}" class="form-inline">
-        <input type="text" name="name" placeholder="Имя" required>
-        <input type="text" name="contact" placeholder="Телефон" required>
-        <input type="hidden" name="project_type" value="Главная">
-        <input type="hidden" name="agree" value="on">
-        <button type="submit" class="btn">Отправить заявку</button>
-    </form>
+    <h2>Нужна консультация?</h2>
+    <p>Расскажите о своей задаче — подскажем, какой сайт подойдёт, сколько это стоит и сколько займёт.</p>
+    <a href="/contacts" class="btn">Перейти в контакты</a>
 </section>
 {% endblock %}

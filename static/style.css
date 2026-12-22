@@ -1,3 +1,43 @@
+/* Все цвета заданы переменными, чтобы можно было сделать тёмную тему */
+:root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --text: #222222;
+    --muted: #666666;
+    --block-bg: #F5F5F5;
+    --border: #DDDDDD;
+    --card-bg: #FFFFFF;
+    --accent: #2D6CDF;
+    --accent-hover: #1E57BD;
+    --accent-active: #17479A;
+    --accent-text: #2D6CDF;
+    --on-accent: #FFFFFF;
+    --flash-bg: #EEF5FF;
+    --flash-border: #B6D0F5;
+    --flash-error-bg: #FDECEC;
+    --flash-error-border: #E5A3A3;
+}
+
+/* Тёмная тема: те же переменные, но с другими значениями */
+body.theme-dark {
+    color-scheme: dark;
+    --bg: #1C2028;
+    --text: #F1F3F6;
+    --muted: #A3AAB8;
+    --block-bg: #242933;
+    --border: #3A4150;
+    --card-bg: #242933;
+    --accent: #2D6CDF;
+    --accent-hover: #4C82E8;
+    --accent-active: #1E57BD;
+    --accent-text: #8AB2F5;
+    --on-accent: #FFFFFF;
+    --flash-bg: #24344F;
+    --flash-border: #3D5B8C;
+    --flash-error-bg: #46252B;
+    --flash-error-border: #7C3A44;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -5,8 +45,9 @@ body {
     font-family: Inter, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-    color: #222222;
-    background: #FFFFFF;
+    color: var(--text);
+    background: var(--bg);
+    transition: background 0.2s, color 0.2s;
 }
 
 .container {
@@ -16,8 +57,8 @@ body {
 }
 
 .header {
-    background: #F5F5F5;
-    border-bottom: 1px solid #DDDDDD;
+    background: var(--block-bg);
+    border-bottom: 1px solid var(--border);
     padding: 12px 0;
 }
 
@@ -29,42 +70,98 @@ body {
     gap: 10px;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .logo {
     font-weight: 700;
     font-size: 18px;
     text-decoration: none;
-    color: #222222;
+    color: var(--text);
+}
+
+.logo img {
+    display: block;
+}
+
+/* на тёмной теме у логотипа чёрный текст, поэтому инвертируем его в белый */
+body.theme-dark .logo img {
+    filter: invert(1) hue-rotate(180deg);
 }
 
 .nav a {
     margin: 0 8px;
     text-decoration: none;
-    color: #222222;
+    color: var(--text);
 }
 
 .nav a:hover { text-decoration: underline; }
 
+.nav a.active {
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+.theme-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 17px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+/* в светлой теме на кнопке луна (переключит на тёмную), в тёмной — солнце */
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+body.theme-dark .icon-sun { display: block; }
+body.theme-dark .icon-moon { display: none; }
+
 .btn {
     display: inline-block;
     padding: 10px 18px;
-    background: #2D6CDF;
-    color: #FFFFFF;
+    background: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 15px;
+    font-family: inherit;
 }
 
-.btn:hover { background: #1E57BD; }
-.btn:active { background: #17479A; }
+.btn:hover { background: var(--accent-hover); }
+.btn:active { background: var(--accent-active); }
 
 .btn-small { padding: 6px 12px; font-size: 14px; }
 
 .btn-outline {
-    background: #FFFFFF;
-    color: #2D6CDF;
-    border: 1px solid #2D6CDF;
+    background: var(--card-bg);
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+}
+
+/* чтобы при наведении обводка не становилась синей за счёт .btn:hover */
+.btn-outline:hover,
+.btn-outline:active {
+    background: var(--card-bg);
+    color: var(--accent-text);
 }
 
 .hero {
@@ -72,9 +169,23 @@ body {
     text-align: center;
 }
 
-.hero h1 { font-size: 36px; line-height: 1.2; }
-.hero p { color: #666666; }
 .hero-buttons { margin-top: 16px; }
+
+.banner {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 24px;
+    border-radius: 8px;
+}
+
+.animation {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto 0;
+    border-radius: 8px;
+}
 
 .cards {
     display: grid;
@@ -84,12 +195,57 @@ body {
 }
 
 .card {
-    border: 1px solid #DDDDDD;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 24px;
+    background: var(--card-bg);
 }
 
-.breadcrumbs { color: #666666; font-size: 14px; }
+.card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* фото в карточках: одно и то же соотношение сторон, лишнее аккуратно обрезается */
+.photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* фото команды — круглые, но тоже одного размера */
+.team .photo {
+    width: 200px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+}
+
+.map {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 24px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.breadcrumbs { color: var(--muted); font-size: 14px; }
+
+/* «Главная» в хлебных крошках — ссылка, по ней можно вернуться */
+.breadcrumbs a {
+    color: var(--accent-text);
+    text-decoration: none;
+    padding: 4px 2px;
+}
+
+.breadcrumbs a:hover { text-decoration: underline; }
 
 .steps { padding-left: 20px; }
 
@@ -108,10 +264,12 @@ body {
 .form select,
 .form textarea {
     padding: 8px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid var(--border);
     border-radius: 4px;
     font-size: 15px;
     font-family: inherit;
+    background: var(--card-bg);
+    color: var(--text);
 }
 
 .form .checkbox { flex-direction: row; align-items: center; gap: 8px; }
@@ -125,58 +283,92 @@ body {
 
 .form-inline input {
     padding: 8px 12px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 15px;
     flex: 1 1 200px;
+    background: var(--card-bg);
+    color: var(--text);
 }
 
 .form-block {
     padding: 32px 0;
-    border-top: 1px solid #DDDDDD;
+    border-top: 1px solid var(--border);
     margin-top: 32px;
 }
 
 .flash {
-    background: #EEF5FF;
-    border: 1px solid #B6D0F5;
+    background: var(--flash-bg);
+    border: 1px solid var(--flash-border);
     padding: 10px 14px;
     border-radius: 6px;
     margin: 16px 0;
 }
 
-.note { color: #666666; font-size: 14px; }
+.flash-error {
+    background: var(--flash-error-bg);
+    border-color: var(--flash-error-border);
+}
+
+.hidden { display: none; }
+
+.note { color: var(--muted); font-size: 14px; }
 
 .map-placeholder {
-    background: #F5F5F5;
-    border: 1px solid #DDDDDD;
+    background: var(--block-bg);
+    border: 1px solid var(--border);
     text-align: center;
     padding: 60px 16px;
-    color: #666666;
+    color: var(--muted);
     margin: 24px 0;
 }
 
 .footer {
     margin-top: 40px;
     padding: 20px 0;
-    background: #F5F5F5;
-    border-top: 1px solid #DDDDDD;
+    background: var(--block-bg);
+    border-top: 1px solid var(--border);
     font-size: 14px;
     text-align: center;
-    color: #666666;
+    color: var(--muted);
 }
 
 @media (max-width: 768px) {
     .cards { grid-template-columns: repeat(2, 1fr); }
-    .hero h1 { font-size: 30px; }
 }
 
+/* на телефонах меню превращается в крупные плитки, по ним легко попасть пальцем */
 @media (max-width: 600px) {
-    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-inner { flex-direction: column; align-items: stretch; }
+
     .nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nav a { margin: 0; }
+
+    .nav a {
+        margin: 0;
+        flex: 1 1 45%;
+        text-align: center;
+        padding: 10px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--card-bg);
+    }
+
+    .nav a.active { border-color: var(--accent); }
+
+    .header-actions { justify-content: space-between; }
+
+    .hero { padding: 24px 0; }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn { width: 100%; }
+
     .cards { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 24px; }
+
     .form-inline { flex-direction: column; }
     .form-inline input, .form-inline .btn { width: 100%; }
 }
