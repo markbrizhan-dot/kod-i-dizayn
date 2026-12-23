@@ -126,7 +126,7 @@ body.theme-dark .logo img {
     color: var(--accent-text);
 }
 
-/* в светлой теме на кнопке луна (переключит на тёмную), в тёмной — солнце */
+/* в светлой теме на кнопке луна (переключит на тёмную), в тёмной - солнце */
 .icon-sun { display: none; }
 .icon-moon { display: block; }
 
@@ -219,7 +219,7 @@ body.theme-dark .icon-moon { display: none; }
     margin-bottom: 12px;
 }
 
-/* фото команды — круглые, но тоже одного размера */
+/* фото команды - круглые, но тоже одного размера */
 .team .photo {
     width: 200px;
     aspect-ratio: 1 / 1;
@@ -238,7 +238,7 @@ body.theme-dark .icon-moon { display: none; }
 
 .breadcrumbs { color: var(--muted); font-size: 14px; }
 
-/* «Главная» в хлебных крошках — ссылка, по ней можно вернуться */
+/* «Главная» в хлебных крошках - ссылка, по ней можно вернуться */
 .breadcrumbs a {
     color: var(--accent-text);
     text-decoration: none;
@@ -337,25 +337,33 @@ body.theme-dark .icon-moon { display: none; }
     .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* на телефонах меню превращается в крупные плитки, по ним легко попасть пальцем */
+/* на телефонах шапка выглядит так же, как на компьютере: логотип слева,
+   кнопки темы и «Записаться» справа, меню - обычными ссылками,
+   только меню переносится на вторую строку и центрируется, чтобы было удобно пальцем */
 @media (max-width: 600px) {
-    .header-inner { flex-direction: column; align-items: stretch; }
+    .header-inner { row-gap: 8px; }
 
-    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    /* кнопки (тема + «Записаться») остаются в верхней строке справа, как на ПК */
+    .header-actions { order: 2; }
+
+    /* меню - та же строка ссылок, что на ПК, без плиток; при нехватке места переносится */
+    .nav {
+        order: 3;
+        flex-basis: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 14px;
+    }
 
     .nav a {
         margin: 0;
-        flex: 1 1 45%;
-        text-align: center;
-        padding: 10px 8px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--card-bg);
+        padding: 8px 4px;
+        font-size: 15px;
     }
 
-    .nav a.active { border-color: var(--accent); }
-
-    .header-actions { justify-content: space-between; }
+    /* кнопку «Записаться» чуть увеличиваем, чтобы легче попасть пальцем */
+    .btn-small { padding: 8px 14px; }
 
     .hero { padding: 24px 0; }
 

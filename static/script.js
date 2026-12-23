@@ -1,15 +1,14 @@
 // Переключение светлой и тёмной темы
 
-// Находим кнопку переключения темы в шапке
+// Находим кнопку с иконкой солнца/луны
 const themeBtn = document.getElementById('theme-toggle');
 
-// Применяем тему: вешаем класс на body
-// Какая иконка видна на кнопке (солнце или луна), решает CSS
+// Применяем тему: добавляем или убираем класс theme-dark у body
 function applyTheme(theme) {
     document.body.classList.toggle('theme-dark', theme === 'dark');
 }
 
-// При загрузке сначала смотрим сохранённую тему, если её нет — системную
+// При загрузке страницы: берём сохранённую тему, если её нет - смотрим настройку системы
 let currentTheme = localStorage.getItem('theme');
 if (currentTheme !== 'dark' && currentTheme !== 'light') {
     currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -35,7 +34,7 @@ const hiddenCases = document.getElementById('hidden-cases');
 if (toggleBtn && hiddenCases) {
     // Обработчик клика по кнопке
     toggleBtn.addEventListener('click', function () {
-        // Переключаем класс hidden: если класс есть — убираем, если нет — добавляем
+        // Переключаем класс hidden: если класс есть - убираем, если нет - добавляем
         const isHidden = hiddenCases.classList.toggle('hidden');
 
         // Меняем текст кнопки в зависимости от состояния
