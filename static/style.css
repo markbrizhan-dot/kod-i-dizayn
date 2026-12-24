@@ -40,6 +40,8 @@ body.theme-dark {
 
 * { box-sizing: border-box; }
 
+/* страница занимает всю высоту экрана: шапка сверху, подвал прижат к низу,
+   даже если текста на странице мало (например, на страницах «Вход» и «Регистрация») */
 body {
     margin: 0;
     font-family: Inter, Arial, sans-serif;
@@ -48,6 +50,17 @@ body {
     color: var(--text);
     background: var(--bg);
     transition: background 0.2s, color 0.2s;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* основной блок растягивается на всё свободное место и подталкивает подвал вниз.
+   width: 100% обязателен: у контейнера есть margin: 0 auto, а во флекс-колонке
+   авто-отступы по бокам отключают растягивание, и страница сжимается по содержимому */
+main {
+    flex: 1;
+    width: 100%;
 }
 
 .container {
@@ -379,4 +392,431 @@ body.theme-dark .icon-moon { display: none; }
 
     .form-inline { flex-direction: column; }
     .form-inline input, .form-inline .btn { width: 100%; }
+}
+
+/* ===== Аккаунты и отзывы ===== */
+
+/* аватарка: цветной круг с первой буквой ника, цвет берется из style в html */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-small {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+}
+
+/* ник пользователя в шапке рядом с кнопками */
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* зеленая галочка у официального аккаунта студии.
+   текст убрали, осталась только галочка,
+   при наведении показывается подсказка «Официальный аккаунт» (title в html) */
+.badge-official {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #E7F5EC;
+    color: #1F7A3D;
+    border: 1px solid #9FD8B4;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: help;
+}
+
+body.theme-dark .badge-official {
+    background: #1F3A2A;
+    color: #8CD9A8;
+    border-color: #2F5C41;
+}
+
+/* карточка отзыва */
+.review-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+.review-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.review-author {
+    font-weight: 600;
+}
+
+/* звезды оценки у отзыва */
+.stars {
+    color: #F5A623;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.stars .star-off { color: var(--border); }
+
+.review-date { color: var(--muted); font-size: 13px; }
+
+.review-text { margin: 10px 0; }
+
+/* лайки и дизлайки */
+.votes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.vote-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--block-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* значок-иконка внутри кнопки не сжимается и стоит по центру */
+.vote-btn .vote-icon {
+    flex-shrink: 0;
+}
+
+.vote-btn:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+/* моя кнопка с голосом подсвечена синим */
+.vote-btn.voted {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+}
+
+/* для гостей счетчики лайков/дизлайков показываются без кнопок:
+   голосовать можно только после регистрации, поэтому курсор обычный */
+.vote-btn.vote-static {
+    cursor: default;
+}
+
+.vote-btn.vote-static:hover {
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* фильтр отзывов: Новые, Полезные, Худшие */
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.filter-tab {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--block-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.filter-tab:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+/* выбранный фильтр подсвечен синим, как кнопка с моим голосом */
+.filter-tab.active {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+}
+
+/* ответы на отзыв */
+.replies {
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reply {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--block-bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.reply-body { flex: 1; min-width: 0; }
+
+.reply-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+.reply-name { font-weight: 600; font-size: 14px; }
+
+.reply-text { margin: 4px 0 0; font-size: 14px; }
+
+.reply-date { color: var(--muted); font-size: 12px; }
+
+/* форма ответа под отзывом */
+.reply-form {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.reply-form textarea {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* выбор звезд в форме отзыва: инпуты спрятаны, кликаем по звездам-меткам.
+   список перевернут (row-reverse), чтобы :checked ~ label подсвечивал все звезды слева */
+.stars-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 28px;
+    line-height: 1;
+    margin-top: 6px;
+}
+
+.stars-input input { display: none; }
+
+.stars-input label {
+    color: var(--border);
+    cursor: pointer;
+}
+
+.stars-input label:hover,
+.stars-input label:hover ~ label,
+.stars-input input:checked ~ label {
+    color: #F5A623;
+}
+
+/* на телефоне: прячем «Регистрация» (она есть на странице входа) и ник в шапке */
+@media (max-width: 600px) {
+    .auth-register { display: none; }
+    .user-chip .user-name { display: none; }
+    .review-card { padding: 14px 12px; }
+    .reply-form { flex-direction: column; }
+    .reply-form .btn { width: 100%; }
+    .stars-input { font-size: 34px; }
+}
+
+/* ===== Правки по отзывам и аккаунтам ===== */
+
+/* поле пароля такое же широкое, как остальные поля форм */
+.form input[type="password"] {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* звезды в форме отзыва: не выбранные - серые, выбранные - золотые */
+.stars-input label {
+    color: var(--muted);
+}
+
+/* всплывающие сообщения плавно исчезают (время ставит script.js) */
+.flash {
+    transition: opacity 0.5s;
+}
+
+.flash-hide {
+    opacity: 0;
+}
+
+/* синяя плашка-приглашение на странице отзывов, она не исчезает */
+.invite {
+    background: var(--flash-bg);
+    border: 1px solid var(--flash-border);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 16px 0;
+}
+
+/* блок с кодом восстановления на странице сброса пароля */
+.code-box {
+    background: var(--flash-bg);
+    border: 1px solid var(--flash-border);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 15px;
+}
+
+.code-box b {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--accent-text);
+}
+
+/* ===== Редактирование, удаление и жалобы ===== */
+
+/* кнопка «Пожаловаться» стоит рядом с лайками, чуть отступив */
+.complain-form { margin-left: 4px; }
+
+/* кнопки-иконки (карандаш и корзина) у своего отзыва и своего ответа */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+}
+
+/* поменьше - для иконок у ответов */
+.icon-btn.icon-small {
+    width: 24px;
+    height: 24px;
+}
+
+/* у корзины при наведении красный цвет */
+.icon-btn.icon-danger:hover {
+    color: #B02E4C;
+    border-color: #B02E4C;
+}
+
+/* кнопки Редактировать и Удалить под своим отзывом */
+.review-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.review-actions form { display: inline; }
+
+/* ссылки-иконки у ответов, прижаты к правому краю */
+.reply-actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reply-actions form { display: inline; }
+
+/* форма редактирования отзыва, спрятана до клика по карандашу.
+   display здесь не задаем, чтобы класс hidden продолжал работать */
+.review-edit-form {
+    background: var(--block-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+}
+
+.review-edit-form textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* форма редактирования ответа, тоже открывается карандашом */
+.reply-edit-form {
+    margin-top: 8px;
+}
+
+.reply-edit-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+/* кнопки Сохранить и Отмена внутри форм редактирования */
+.edit-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* красная плашка с числом жалоб - её видит только администратор */
+.badge-complaints {
+    background: var(--flash-error-bg);
+    color: #B02E4C;
+    border: 1px solid var(--flash-error-border);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
 }

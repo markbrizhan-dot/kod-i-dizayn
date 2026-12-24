@@ -65,12 +65,26 @@
     <p><a href="/portfolio">Смотреть все проекты →</a></p>
 </section>
 
+<!-- отзывы на главной - настоящие, из базы: аватарка, ник, официальная галочка, звезды и дата.
+     блоков четыре - два лишних убрали (количество задается LIMIT в app.py) -->
 <section>
     <h2>Отзывы</h2>
+    {% if home_reviews %}
     <div class="cards">
-        <div class="card"><p>«Сделали лендинг за неделю, всё чётко».</p><p><b>Иван, кофейня</b></p></div>
-        <div class="card"><p>«Понравился подход, всё по договору».</p><p><b>Мария, маркетолог</b></p></div>
+        {% for r in home_reviews %}
+        <div class="card">
+            <div class="review-head">
+                <span class="avatar avatar-small" style="background: {{ r.color }}">{{ r.username[0]|upper }}</span>
+                <span class="review-author">{{ r.username }}</span>
+                {% if r.is_admin %}<span class="badge-official" title="Официальный аккаунт">✓</span>{% endif %}
+            </div>
+            <span class="stars" title="Оценка {{ r.rating }} из 5">{% for i in range(1, 6) %}<span class="{{ 'star-on' if i <= r.rating else 'star-off' }}">★</span>{% endfor %}</span>
+            <p class="review-text">{{ r.text }}</p>
+            <p class="note">{{ r.created_at[:10] }}</p>
+        </div>
+        {% endfor %}
     </div>
+    {% endif %}
     <p><a href="/reviews">Читать все отзывы →</a></p>
 </section>
 

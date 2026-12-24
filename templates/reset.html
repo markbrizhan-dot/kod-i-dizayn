@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Восстановление пароля - Код и Дизайн{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="/">Главная</a> → Восстановление пароля</p>
+<h1>Восстановление пароля</h1>
+
+{% if found %}
+    <p>Аккаунт: <b>{{ username }}</b> ({{ email }})</p>
+    <div class="code-box">
+        На ваш email ушло письмо с кодом восстановления.
+        В учебном проекте письма не отправляются, поэтому код показан здесь: <b>{{ code }}</b>
+    </div>
+    <form method="post" action="/reset" class="form">
+        <input type="hidden" name="step" value="save">
+        <label>Код из «письма»
+            <input type="text" name="code" required>
+        </label>
+        <label>Новый пароль (минимум 6 символов)
+            <input type="password" name="password" required minlength="6">
+        </label>
+        <label>Повторите новый пароль
+            <input type="password" name="password2" required minlength="6">
+        </label>
+        <button type="submit" class="btn">Сохранить новый пароль</button>
+    </form>
+{% else %}
+    <p>Введите Email, указанный при регистрации. Мы «отправим» на него письмо с кодом восстановления, а по коду вы зададите новый пароль.</p>
+    <form method="post" action="/reset" class="form">
+        <input type="hidden" name="step" value="find">
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <button type="submit" class="btn">Получить код</button>
+    </form>
+{% endif %}
+
+<p class="note"><a href="/login">Вернуться к входу</a></p>
+{% endblock %}

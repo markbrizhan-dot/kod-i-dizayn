@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Регистрация - Код и Дизайн{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="/">Главная</a> → Регистрация</p>
+<h1>Регистрация</h1>
+<p>После регистрации вы сможете оставлять отзывы с аватаркой и ником, ставить оценки и отвечать на комментарии.</p>
+
+<form method="post" action="/register" class="form">
+    <label>Ник (показывается в отзывах)
+        <input type="text" name="username" required minlength="3" maxlength="30">
+    </label>
+    <label>Email
+        <input type="email" name="email" required>
+    </label>
+    <label>Пароль (минимум 6 символов)
+        <input type="password" name="password" required minlength="6">
+    </label>
+    <label>Повторите пароль
+        <input type="password" name="password2" required minlength="6">
+    </label>
+    <button type="submit" class="btn">Зарегистрироваться</button>
+</form>
+
+<p class="note">Уже есть аккаунт? <a href="/login">Войдите</a>.</p>
+<p class="note">Забыли пароль? <a href="/reset">Восстановить пароль</a>.</p>
+{% endblock %}
